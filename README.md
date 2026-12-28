@@ -1,16 +1,17 @@
 # Spell Bee Kids — Page 15 Adventure
 
-A gamified Spelling Bee practice app inspired by [`samuel-72/chess4kids`](https://github.com/samuel-72/chess4kids), designed for a 6-year-old learning all 19 words from `Page15.jpg` (Scripps 2026–2027 School Spelling Bee Study List, words **267–285**).
+A gamified Spelling Bee practice app inspired by [`samuel-72/chess4kids`](https://github.com/samuel-72/chess4kids), featuring the full **2026–2027 School Spelling Bee Study List — all 21 pages (words 1–395)**.
 
-> **Note:** Keep this project local — `Page15.jpg` is marked copyrighted ("Do not post to Web").
+> **Note:** Keep copyrighted source scans out of git (`Page15.jpg` is listed in `.gitignore`).
 
 ## Features
 
-For **every single word (267–285)**:
-- **Pronunciation**: Web Speech API voice playback (normal & slow), spoken story/example sentence, clickable colored syllables, phonetic respelling, and IPA.
-- **Stationary Picture**: Clean, zero-text storybook illustration (`public/images/<word>.png`).
-- **Action GIF**: Looping custom animated GIF (`public/gifs/<word>.gif`) depicting the word in action, with a **Play / Pause** toggle for comfort and accessibility.
-- **Letter-by-Letter Spelling Animation**: Interactive stage where each letter pops in one by one with spoken letter pronunciation, ascending chimes, syllable color-coding, tricky-letter star highlights, Pause/Replay/Step controls, and Slow mode.
+For **every single word (1–395 across Pages 1–21)**:
+- **Pronunciation**: Clear phonetic lowercase letter-by-letter voice playback (zero `"capital"`), normal & slow word playback, spoken story/meaning, and clickable colored syllables.
+- **Visual Card**: Custom watercolor Action GIFs on **Page 15 (267–285)**, plus lively theme-animated emoji/scene cards for every other page — all with **Play / Pause** controls.
+- **Looping Spelling GIF**: Dedicated looping `.gif` (`public/spelling-gifs/<word>.gif`) for all 395 words where syllable-colored letters appear one at a time on the canvas and loop smoothly.
+- **Interactive Letter-by-Letter Reader**: Slow, unhurried audio that waits for each letter to finish before advancing, with tricky-spot ⭐ highlights, Pause/Replay/Step controls, and Extra Slow mode.
+- **Multi-page navigation & search**: Jump directly to any page (`Page 1`–`Page 21` or `All 395`), search any word or `#number`, and toggle alternate spellings (`fertilizer`/`fertiliser`, `glycerin`/`glycerine`, etc.).
 
 Gamification (inspired by `chess4kids`):
 - **Play as Guest** with funny bee names (`Bumble Buddy`, `Honey Hero`, `Captain Buzz`, …)

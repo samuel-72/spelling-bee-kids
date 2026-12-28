@@ -3,6 +3,7 @@ import { WORDS, type SpellingWord } from '../data/words';
 import { useAppStore, type WordMode } from '../stores/appStore';
 import { SoundFX, speakText, stopSpeaking } from '../utils/audio';
 import { CelebrationDialog } from './CelebrationDialog';
+import { AnimatedActionCard } from './AnimatedActionCard';
 import { LetterAnimator } from './LetterAnimator';
 import { PracticeGame } from './PracticeGame';
 
@@ -154,7 +155,11 @@ export function WordScreen({
               <div className="word-hero-title">
                 <div className="word-hero-meta">
                   <span className="word-num-badge">#{word.number}</span>
+                  <span className="word-num-badge">Page {word.page}</span>
                   <span>{word.partOfSpeech}</span>
+                  {word.alt && (
+                    <span className="word-num-badge">or “{word.alt}”</span>
+                  )}
                   <span className={`diff-badge diff-${word.difficulty}`}>{word.difficulty}</span>
                   {progress?.stars ? (
                     <span aria-label={`${progress.stars} stars earned`}>
@@ -172,7 +177,7 @@ export function WordScreen({
 
                 <div className="word-phonetics">
                   <span className="phonetic-pill">{word.pronunciation}</span>
-                  <span className="ipa-pill">{word.ipa}</span>
+                  {word.ipa && <span className="ipa-pill">{word.ipa}</span>}
                 </div>
 
                 <div className="syllables-strip" role="group" aria-label="Tap any syllable to hear it">
@@ -243,14 +248,18 @@ export function WordScreen({
                   </button>
                 </div>
                 <div className="media-aspect">
-                  <img
-                    className="media-img"
-                    src={actionGifPaused ? word.imageSrc : word.gifSrc}
-                    alt={word.gifAlt}
-                    width={512}
-                    height={512}
-                    fetchPriority="high"
-                  />
+                  {word.hasCustomArt && word.gifSrc ? (
+                    <img
+                      className="media-img"
+                      src={actionGifPaused ? word.imageSrc : word.gifSrc}
+                      alt={word.gifAlt}
+                      width={512}
+                      height={512}
+                      fetchPriority="high"
+                    />
+                  ) : (
+                    <AnimatedActionCard word={word} paused={actionGifPaused} />
+                  )}
                   {actionGifPaused && <span className="media-pause-tag">Paused</span>}
                 </div>
                 <figcaption className="media-caption">{word.gifCaption}</figcaption>
@@ -305,9 +314,10 @@ export function WordScreen({
             </section>
 
             <details className="official-details">
-              <summary>📖 Show Official Page 15 Bee Definition (for grown-ups)</summary>
+              <summary>📖 Show Official Page {word.page} Bee Definition (for grown-ups)</summary>
               <p>
                 <strong>{word.word}</strong> ({word.partOfSpeech}): {word.officialDefinition}
+                {word.alt ? ` (Also accepted: ${word.alt})` : ''}
               </p>
             </details>
 

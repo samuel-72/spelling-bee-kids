@@ -108,8 +108,14 @@ export function PracticeGame({
       if (idx >= target.length) return;
 
       const expected = target[idx];
-      // Case-insensitive match so a 6-year-old typing "s" for "Senegal" still succeeds smoothly!
-      if (char.toLowerCase() === expected.toLowerCase()) {
+      // Tolerant match for lowercase, accented letters (ñ/n), and hyphens
+      const normalize = (ch: string) =>
+        ch.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+      const altTarget = word.alt && idx < word.alt.length ? word.alt[idx] : null;
+      const matches =
+        normalize(char) === normalize(expected) ||
+        (altTarget !== null && normalize(char) === normalize(altTarget));
+      if (matches) {
         const nextTyped = [...typed, expected];
         setTyped(nextTyped);
         if (tileId) {
@@ -149,7 +155,7 @@ export function PracticeGame({
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
-      if (e.key.length === 1 && /^[a-zA-Z]$/.test(e.key)) {
+      if (e.key.length === 1 && /^[a-zA-ZñÑ-]$/.test(e.key)) {
         // In practice mode, try matching an unused bank tile
         if (!isQuiz) {
           const match = bank.find(
@@ -221,13 +227,28 @@ export function PracticeGame({
 
       <div className="game-clue-area">
         {showPictureClue ? (
-          <img
-            className="clue-thumb"
-            src={isQuiz ? word.gifSrc : word.imageSrc}
-            alt={word.imageAlt}
-            width={104}
-            height={104}
-          />
+          word.hasCustomArt && (isQuiz ? word.gifSrc : word.imageSrc) ? (
+            <img
+              className="clue-thumb"
+              src={isQuiz ? word.gifSrc : word.imageSrc}
+              alt={word.imageAlt}
+              width={104}
+              height={104}
+            />
+          ) : (
+            <div
+              className="clue-thumb clue-thumb-emoji"
+              style={
+                {
+                  '--thumb-a': word.color,
+                  '--thumb-b': word.colorDark,
+                } as React.CSSProperties
+              }
+              aria-hidden="true"
+            >
+              {word.emoji}
+            </div>
+          )
         ) : (
           <div className="clue-thumb-hidden" aria-hidden="true">
             🎧

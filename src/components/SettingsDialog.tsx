@@ -4,11 +4,12 @@ import { useAppStore } from '../stores/appStore';
 
 interface SettingsDialogProps {
   open: boolean;
+  selectedPage: number;
   onClose: () => void;
   onSignOut: () => void;
 }
 
-export function SettingsDialog({ open, onClose, onSignOut }: SettingsDialogProps) {
+export function SettingsDialog({ open, selectedPage, onClose, onSignOut }: SettingsDialogProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const {
     soundEnabled,
@@ -90,13 +91,21 @@ export function SettingsDialog({ open, onClose, onSignOut }: SettingsDialogProps
         </div>
 
         <div>
-          <h3 style={{ marginBottom: '0.45rem' }}>Reset Individual Word</h3>
+          <h3 style={{ marginBottom: '0.45rem' }}>
+            {selectedPage > 0 ? `Reset Page ${selectedPage} Words` : 'Reset Practiced Words'}
+          </h3>
           <div className="settings-word-list">
-            {WORDS.map((word) => {
+            {WORDS.filter((w) => (selectedPage > 0 ? w.page === selectedPage : Boolean(wordsProgress[w.id]))).map((word) => {
               const p = wordsProgress[word.id];
               return (
                 <div key={word.id} className="settings-word-row">
-                  <img src={word.imageSrc} alt="" />
+                  {word.hasCustomArt && word.imageSrc ? (
+                    <img src={word.imageSrc} alt="" />
+                  ) : (
+                    <span style={{ fontSize: '1.35rem', width: '2.2rem', textAlign: 'center' }} aria-hidden="true">
+                      {word.emoji}
+                    </span>
+                  )}
                   <span className="settings-word-name">
                     #{word.number} {word.word}
                   </span>

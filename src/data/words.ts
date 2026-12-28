@@ -1,3 +1,5 @@
+import extraWordsData from './allWords.json';
+
 export type DifficultyLevel = 'easy' | 'medium' | 'challenge';
 
 export interface TrickySpot {
@@ -6,9 +8,11 @@ export interface TrickySpot {
 }
 
 export interface SpellingWord {
+  page: number;
   number: number;
   id: string;
   word: string;
+  alt?: string;
   partOfSpeech: string;
   /** Syllable pieces whose concatenation equals `word` (preserving capitalization). */
   syllables: string[];
@@ -18,7 +22,7 @@ export interface SpellingWord {
   ipa: string;
   /** Friendly short definition written for a 6-year-old */
   kidDefinition: string;
-  /** Official definition transcribed from Page15.jpg */
+  /** Official definition transcribed from the study list */
   officialDefinition: string;
   /** Short example sentence for kids */
   exampleSentence: string;
@@ -28,10 +32,15 @@ export interface SpellingWord {
   trickySpots: TrickySpot[];
   /** Emoji badge shown alongside the artwork */
   emoji: string;
+  /** Visual animation theme for cards without custom raster art */
+  theme?: string;
+  sceneIcons?: string[];
+  /** Whether custom raster PNG + Action GIF exist (Page 15) */
+  hasCustomArt?: boolean;
   /** Card accent color (accessible contrast verified against dark/white text) */
   color: string;
   colorDark: string;
-  /** Mild difficulty grouping for a 6-year-old */
+  /** Mild difficulty grouping */
   difficulty: DifficultyLevel;
   /** Path to stationary illustration (used for paused frame & home thumbnails) */
   imageSrc: string;
@@ -75,8 +84,9 @@ export const FUNNY_BEE_NAMES = [
   'Bee Champ',
 ] as const;
 
-export const WORDS: SpellingWord[] = [
+const PAGE_15_WORDS: SpellingWord[] = [
   {
+    page: 15,
     number: 267,
     id: 'meticulous',
     word: 'meticulous',
@@ -104,6 +114,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: 'Checking every tiny detail so it is just right!',
     },
   {
+    page: 15,
     number: 268,
     id: 'haddock',
     word: 'haddock',
@@ -133,6 +144,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: 'A haddock gliding through the ocean with bubbles!',
   },
   {
+    page: 15,
     number: 269,
     id: 'hypothermia',
     word: 'hypothermia',
@@ -161,6 +173,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: 'Brrr! The thermometer drops as snowflakes fall!',
   },
   {
+    page: 15,
     number: 270,
     id: 'optometrist',
     word: 'optometrist',
@@ -190,6 +203,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: 'Testing eyes with glasses and a shining eye chart!',
   },
   {
+    page: 15,
     number: 271,
     id: 'megahertz',
     word: 'megahertz',
@@ -217,6 +231,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: 'Super-fast radio waves zooming out every second!',
   },
   {
+    page: 15,
     number: 272,
     id: 'cosmodrome',
     word: 'cosmodrome',
@@ -246,6 +261,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: '3, 2, 1… liftoff from the cosmodrome!',
   },
   {
+    page: 15,
     number: 273,
     id: 'arthritis',
     word: 'arthritis',
@@ -275,6 +291,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: 'A sore joint warming up and feeling better!',
   },
   {
+    page: 15,
     number: 274,
     id: 'schnauzer',
     word: 'schnauzer',
@@ -304,6 +321,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: 'A happy schnauzer wagging its bushy tail!',
   },
   {
+    page: 15,
     number: 275,
     id: 'insurrection',
     word: 'insurrection',
@@ -333,6 +351,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: 'Townsfolk waving flags together for change!',
   },
   {
+    page: 15,
     number: 276,
     id: 'regolith',
     word: 'regolith',
@@ -361,6 +380,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: 'Dusty lunar regolith floating above solid rock!',
   },
   {
+    page: 15,
     number: 277,
     id: 'pentathlete',
     word: 'pentathlete',
@@ -391,6 +411,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: '5 sports, 5 stars — one amazing pentathlete!',
   },
   {
+    page: 15,
     number: 278,
     id: 'persnickety',
     word: 'persnickety',
@@ -419,6 +440,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: 'Hmm… is this plate neat enough?',
   },
   {
+    page: 15,
     number: 279,
     id: 'fascism',
     word: 'fascism',
@@ -448,6 +470,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: 'Strict, unfair rules that lock away choices.',
   },
   {
+    page: 15,
     number: 280,
     id: 'pheasants',
     word: 'pheasants',
@@ -478,6 +501,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: 'Bright pheasants strutting with shimmering feathers!',
   },
   {
+    page: 15,
     number: 281,
     id: 'predecessor',
     word: 'predecessor',
@@ -508,6 +532,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: 'Handing the baton to the next person in line!',
   },
   {
+    page: 15,
     number: 282,
     id: 'senegal',
     word: 'senegal',
@@ -537,6 +562,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: 'Sunny skies and ocean waves in Senegal!',
   },
   {
+    page: 15,
     number: 283,
     id: 'reservoir',
     word: 'reservoir',
@@ -566,6 +592,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: 'Collecting and saving sparkling blue water!',
   },
   {
+    page: 15,
     number: 284,
     id: 'duende',
     word: 'duende',
@@ -594,6 +621,7 @@ export const WORDS: SpellingWord[] = [
     gifCaption: 'Magical charm and sparkle lighting up the room!',
   },
   {
+    page: 15,
     number: 285,
     id: 'conscious',
     word: 'conscious',
@@ -622,6 +650,41 @@ export const WORDS: SpellingWord[] = [
     gifCaption: 'Wide awake with a bright, active mind!',
   },
 ];
+
+export const WORDS: SpellingWord[] = [
+  ...(extraWordsData as SpellingWord[]),
+  ...PAGE_15_WORDS.map((w) => ({ ...w, page: 15, hasCustomArt: true })),
+].sort((a, b) => a.number - b.number);
+
+export interface PageMeta {
+  page: number;
+  first: number;
+  last: number;
+  count: number;
+  hasCustomArt: boolean;
+}
+
+export const PAGES: PageMeta[] = (() => {
+  const map = new Map<number, PageMeta>();
+  for (const w of WORDS) {
+    const existing = map.get(w.page);
+    if (!existing) {
+      map.set(w.page, {
+        page: w.page,
+        first: w.number,
+        last: w.number,
+        count: 1,
+        hasCustomArt: Boolean(w.hasCustomArt),
+      });
+    } else {
+      existing.first = Math.min(existing.first, w.number);
+      existing.last = Math.max(existing.last, w.number);
+      existing.count += 1;
+      existing.hasCustomArt = existing.hasCustomArt || Boolean(w.hasCustomArt);
+    }
+  }
+  return Array.from(map.values()).sort((a, b) => a.page - b.page);
+})();
 
 export const WORD_BY_ID = new Map(WORDS.map((w) => [w.id, w]));
 

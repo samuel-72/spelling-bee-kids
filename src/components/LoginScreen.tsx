@@ -30,11 +30,11 @@ export function LoginScreen({ onStart, soundEnabled }: LoginScreenProps) {
         </div>
         <h1 className="login-title">Spell Bee Kids</h1>
         <p className="login-subtitle">
-          Learn all 19 Page 15 words with voices, pictures, action GIFs &amp; dancing letters!
+          Master all 395 Scripps Spelling Bee words across 21 pages with voices, action scenes &amp; looping spelling GIFs!
         </p>
         <div className="login-badges" aria-label="Included activities">
+          <span className="login-chip">📚 21 Pages · 395 Words</span>
           <span className="login-chip">🔊 Voice &amp; Syllables</span>
-          <span className="login-chip">🎞️ Action GIFs</span>
           <span className="login-chip">🔤 Spelling GIFs</span>
           <span className="login-chip">✨ Letter Reader</span>
         </div>
