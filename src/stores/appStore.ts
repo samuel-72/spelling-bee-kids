@@ -14,6 +14,7 @@ export type AppScreen = 'login' | 'home' | 'word';
 export type WordMode = 'learn' | 'practice' | 'quiz';
 
 interface AppState {
+  gateUnlocked: boolean;
   playerName: string | null;
   totalXP: number;
   streak: number;
@@ -23,6 +24,8 @@ interface AppState {
   wordsProgress: Record<string, WordProgress>;
 
   // Actions
+  unlockGate: () => void;
+  lockGate: () => void;
   playAsGuest: (customName?: string) => void;
   logout: () => void;
   toggleSound: () => void;
@@ -54,6 +57,7 @@ function getNextStreak(lastPlayedDate: string | null, currentStreak: number): nu
 export const useAppStore = create<AppState>()(
   persist(
     (set, get) => ({
+      gateUnlocked: false,
       playerName: null,
       totalXP: 0,
       streak: 0,
@@ -61,6 +65,10 @@ export const useAppStore = create<AppState>()(
       soundEnabled: true,
       speechRate: 0.88,
       wordsProgress: {},
+
+      unlockGate: () => set({ gateUnlocked: true }),
+
+      lockGate: () => set({ gateUnlocked: false, playerName: null }),
 
       playAsGuest: (customName) => {
         const trimmed = customName?.trim();
@@ -73,7 +81,7 @@ export const useAppStore = create<AppState>()(
       },
 
       logout: () => {
-        set({ playerName: null });
+        set({ gateUnlocked: false, playerName: null });
       },
 
       toggleSound: () => set((s) => ({ soundEnabled: !s.soundEnabled })),

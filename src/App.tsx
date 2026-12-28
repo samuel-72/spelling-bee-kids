@@ -7,8 +7,8 @@ import { SettingsDialog } from './components/SettingsDialog';
 import { WordScreen } from './components/WordScreen';
 
 export default function App() {
-  const { playerName, playAsGuest, logout, soundEnabled } = useAppStore();
-  const [screen, setScreen] = useState<AppScreen>(playerName ? 'home' : 'login');
+  const { gateUnlocked, unlockGate, playerName, playAsGuest, logout, soundEnabled } = useAppStore();
+  const [screen, setScreen] = useState<AppScreen>(gateUnlocked && playerName ? 'home' : 'login');
   const [selectedPage, setSelectedPage] = useState<number>(() => {
     const saved = Number(window.localStorage.getItem('spell-bee-last-page') || '15');
     return Number.isFinite(saved) && saved >= 0 && saved <= 21 ? saved : 15;
@@ -49,8 +49,15 @@ export default function App() {
 
   const activeWord = WORD_BY_ID.get(selectedWordId) ?? WORDS[0];
 
-  if (screen === 'login') {
-    return <LoginScreen onStart={handleStart} soundEnabled={soundEnabled} />;
+  if (!gateUnlocked || screen === 'login') {
+    return (
+      <LoginScreen
+        gateUnlocked={gateUnlocked}
+        onUnlock={unlockGate}
+        onStart={handleStart}
+        soundEnabled={soundEnabled}
+      />
+    );
   }
 
   return (

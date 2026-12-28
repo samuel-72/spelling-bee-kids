@@ -140,7 +140,7 @@ export function SettingsDialog({ open, selectedPage, onClose, onSignOut }: Setti
         </button>
 
         <button type="button" className="btn btn-soft" onClick={onSignOut}>
-          👋 Switch Bee Player
+          🔒 Lock &amp; Sign Out
         </button>
 
         <button type="button" className="btn btn-primary" onClick={handleClose}>
