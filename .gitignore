@@ -1,0 +1,8 @@
+# Dependencies & builds
+node_modules/
+dist/
+.DS_Store
+*.log
+
+# Copyrighted source sheet — do NOT commit or publish to the web
+Page15.jpg
