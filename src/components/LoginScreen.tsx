@@ -34,9 +34,9 @@ export function LoginScreen({ onStart, soundEnabled }: LoginScreenProps) {
         </p>
         <div className="login-badges" aria-label="Included activities">
           <span className="login-chip">🔊 Voice &amp; Syllables</span>
-          <span className="login-chip">🖼️ Still Pictures</span>
           <span className="login-chip">🎞️ Action GIFs</span>
-          <span className="login-chip">✨ Letter Animation</span>
+          <span className="login-chip">🔤 Spelling GIFs</span>
+          <span className="login-chip">✨ Letter Reader</span>
         </div>
       </div>
 
